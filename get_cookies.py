@@ -8,7 +8,6 @@
 没通过则在同一浏览器打开验证页, 等用户做完再退出,
 状态写入 config.json["facecheck"] 供抢购脚本读取.
 """
-
 import contextlib
 import json
 import os
@@ -79,7 +78,7 @@ def query_face_pass(cookies):
         if result.get("code") != 0:
             return None
         return bool((result.get("data") or {}).get("ever_pass"))
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - 查询失败按"未知"处理, 不中断流程
         print(f"⚠️ 人脸状态查询失败: {e}")
         return None
 
@@ -102,7 +101,7 @@ def ensure_face_verified(page, cookies):
     print("👉 已在当前浏览器打开验证页, 请按页完成验证 (微信扫一扫+人脸识别)")
     try:
         page.goto(FACE_URL)
-    except Exception as e:
+    except Exception as e:  # noqa: BLE001 - 打不开验证页只提示, 不影响已保存的登录态
         print(f"⚠️ 验证页打开失败, 请手动访问: {FACE_URL} ({e})")
     deadline = time.time() + FACE_TIMEOUT_S
     while time.time() < deadline:
@@ -117,7 +116,8 @@ def ensure_face_verified(page, cookies):
 
 def auto_rush_buy():
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=False)
+        # 直接用系统已装的 Edge, 无需 playwright install chromium
+        browser = p.chromium.launch(channel="msedge", headless=False)
         context = browser.new_context()
         page = context.new_page()
         page.goto(LOGIN_URL)

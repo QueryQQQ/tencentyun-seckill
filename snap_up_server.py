@@ -65,9 +65,10 @@ def setup_logging():
 # ================= CONFIG: 每期开抢前 F12 核对本区 =================
 CONFIG = {
     # --- 人工确认: 秒杀时间(北京时间)、地域优先级 ---
-    "SECKILL_TIME_STR": "2026-09-11 11:14:00",
+    # 2026-12-22 上午场: 每日两场 10:00-12:00 / 15:00-18:00
+    "SECKILL_TIME_STR": "2026-12-22 10:00:00",                                               #需要每场修改或核对的内容
     "REGION_PRIORITY": [1, 4, 8],
-    "REGION_NAMES": {1: "华北", 4: "华东", 8: "华南"},
+    "REGION_NAMES": {1: "华南", 4: "华东", 8: "华北"},
     # --- 开打策略 ---
     "LEAD_MS": 1500,  # 提前量: 早打靠重试吸收, 绝不晚打
     "RETRY_WINDOW_S": 30,  # 开闸后重试窗口(秒), 成功立即停
@@ -81,13 +82,13 @@ CONFIG = {
     "SYNC_AHEAD_S": 60,  # 提前多少秒做一次性钟差校准
     "SYNC_SAMPLES": 5,  # 校准采样数 (取中位数抗抖动)
     # --- F12 抓包抄 Request Payload (每期必核对) ---
-    # 2026-09-09 Playwright 实测 featured-202607/warmup-202606: 会场 164461404341040, 9-10场商品 1897632168296710(查/买同ID)
-    "ACTIVITY_ID": 164461404341040,
-    # 注意: 查库存与下单用的 act_id 历史上不一致, 本期实测一致, 开抢前仍须抓包核对二者
-    "CHECK_ACT_ID": 1897632168296710,
-    "BUY_ACT_ID": 1897632168296710,
+    # 2026-12-16 Playwright 实测 double11-202611?page=featured-202607:
+    # 会场 166111704417621, 轻量4核4G3M(0.5折约3.17元/月)商品 1996855673581677(查/买同ID)
+    "ACTIVITY_ID": 166111704417621,                                                          #需要每场修改或核对的内容
+    "CHECK_ACT_ID": 1996855673581677,                                                        #需要每场修改或核对的内容
+    "BUY_ACT_ID": 1996855673581677,                                                          #需要每场修改或核对的内容
     "SKU": "bundle_budget_mc_lg4_01",
-    "BUSINESS": {"id": 24448, "from": "lightningDeals"},
+    "BUSINESS": {"id": 25615, "from": "lightningDeals"},                                     #需要每场修改或核对的内容
     "GOODS_PARAM": {  # 下单 goods_param 模板, regionId 下单时填入
         "BlueprintId": "LINUX_UNIX",
         "area": 1,
@@ -105,10 +106,10 @@ CONFIG = {
     "X_CSRF_TOKEN_MANUAL": "90658945",
     # 活动页 URL: 优先用 get_cookies.py 扫码时自动同步的, 下面是兜底
     "ACT_URL_FALLBACK": (
-        "https://cloud.tencent.com/act/pro/featured-202607"
+        "https://cloud.tencent.com/act/pro/double11-202611"
         "?fromSource=gwzcw.10216579.10216579.10216579&utm_medium=cpc"
         "&utm_id=gwzcw.10216579.10216579.10216579"
-        "&msclkid=9d471e943d2d142808a4771f328779e6&page=warmup-202606"
+        "&msclkid=9d471e943d2d142808a4771f328779e6&page=featured-202607"
         "&s_source=https%3A%2F%2Fcloud.tencent.com%2Fact%2Fpro%2Fdouble12-2025"
     ),
     "SERVER_TIME_URL": "https://cloud.tencent.com/act/pro/double12-2025",

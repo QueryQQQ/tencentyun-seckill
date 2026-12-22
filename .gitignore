@@ -1,0 +1,14 @@
+# 登录态与运行配置（含敏感信息，切勿上传）
+cookies.json
+config.json
+
+# 运行日志与缓存
+logs/
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+
+# 本地环境
+.env
+.venv/
