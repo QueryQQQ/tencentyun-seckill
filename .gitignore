@@ -12,3 +12,7 @@ __pycache__/
 # 本地环境
 .env
 .venv/
+
+# 本地打包与工作区数据（zip 内可能含 cookies/logs，切勿上传）
+tencentyun-seckill.zip
+.workbuddy-ai/

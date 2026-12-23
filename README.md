@@ -4,6 +4,21 @@
 
 目标商品：`featured-202607` 会场轻量 4 核 4G（SKU `bundle_budget_mc_lg4_01`）。
 
+> 本项目基于 [Allenalonel/tencentyun-seckill](https://github.com/Allenalonel/tencentyun-seckill) 二次开发，
+> 上游负责「扫码登录 + 对时 + 并发抢购」主体，本仓库新增了开抢前自动核对、系统 Edge 登录与完整文档。
+
+## 二次开发改动（相对上游）
+
+| 文件 | 类型 | 改了什么 |
+|---|---|---|
+| `precheck.py` | **新增** | 开抢前一键只读核对：① 登录态 / 人脸核身 ② 场次与开抢时间（校验 `SECKILL_TIME_STR` 命中场次、`BUSINESS.id` 与线上一致）③ `ACTIVITY_ID` / `CHECK_ACT_ID` / `BUY_ACT_ID` / `SKU` / `GOODS_PARAM` / `REGION_PRIORITY` 与线上 `query-seckill-by-date` 逐项比对 ④ `check-available` 接口连通性与当前有货地域。有不一致时直接给出应改的值和退出码 1 |
+| `get_cookies.py` | 修改 | 启动浏览器改为 `channel="msedge"`，直接复用系统已装 Edge，无需 `playwright install chromium`；补充 ruff `noqa` 注释 |
+| `snap_up_server.py` | 修改 | 仅适配当期活动参数：`SECKILL_TIME_STR`、`ACTIVITY_ID=166111704417621`、`CHECK/BUY_ACT_ID=1996855673581677`、`BUSINESS.id`、`ACT_URL_FALLBACK` 改为 `double11-202611?page=featured-202607`；修正 `REGION_NAMES` 地域名（1=华南、8=华北） |
+| `README.md` | 修改 | 重写为三脚本工作流文档，补充 `precheck.py` 四段核对说明、返回码处理表、使用步骤与注意事项 |
+| `.gitignore` | **新增** | 忽略 `cookies.json`、`config.json`、`logs/`、缓存、本地 zip 与工作区数据，避免登录态泄露 |
+
+抢购主流程（`snap_up_server.py` 的对时、并发、重试、错误码分类、日志）沿用上游实现，未改动逻辑。
+
 ```text
 1. python get_cookies.py     # 扫码登录 + 人脸核身预检，自动同步活动 URL 到 config.json
 2. python precheck.py        # 开抢前配置一键核对（只读；建议提前 5 分钟跑）
