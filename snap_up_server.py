@@ -65,8 +65,8 @@ def setup_logging():
 # ================= CONFIG: 每期开抢前 F12 核对本区 =================
 CONFIG = {
     # --- 人工确认: 秒杀时间(北京时间)、地域优先级 ---
-    # 2026-12-22 上午场: 每日两场 10:00-12:00 / 15:00-18:00
-    "SECKILL_TIME_STR": "2026-12-22 10:00:00",                                               #需要每场修改或核对的内容
+    # 2026-12-23 下午场: 每日两场 10:00-12:00 / 15:00-18:00 (场次 id=25633)
+    "SECKILL_TIME_STR": "2026-12-23 15:00:00",                                               #需要每场修改或核对的内容
     "REGION_PRIORITY": [1, 4, 8],
     "REGION_NAMES": {1: "华南", 4: "华东", 8: "华北"},
     # --- 开打策略 ---
@@ -88,7 +88,7 @@ CONFIG = {
     "CHECK_ACT_ID": 1996855673581677,                                                        #需要每场修改或核对的内容
     "BUY_ACT_ID": 1996855673581677,                                                          #需要每场修改或核对的内容
     "SKU": "bundle_budget_mc_lg4_01",
-    "BUSINESS": {"id": 25615, "from": "lightningDeals"},                                     #需要每场修改或核对的内容
+    "BUSINESS": {"id": 25633, "from": "lightningDeals"},                                     #需要每场修改或核对的内容
     "GOODS_PARAM": {  # 下单 goods_param 模板, regionId 下单时填入
         "BlueprintId": "LINUX_UNIX",
         "area": 1,
